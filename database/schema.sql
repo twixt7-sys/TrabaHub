@@ -1,4 +1,4 @@
--- TrabaHub MVP — MySQL 8+ / utf8mb4
+-- TrabaHub MVP, MySQL 8+ / utf8mb4
 CREATE DATABASE IF NOT EXISTS trabahub_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE trabahub_db;
 

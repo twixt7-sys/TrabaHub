@@ -2,19 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+/**
+ * Design tokens: one place to tune the “paper + grid” feel without hunting arbitrary values.
+ */
 :root {
   color-scheme: light;
+  /* Page base (cool neutral, slightly blue for cohesion with brand) */
+  --th-surface: #eef2f9;
+  /* Fine grid lines (slate, very low contrast) */
+  --th-grid-line: rgb(100 116 139 / 0.11);
+  /* Selection matches brand family */
+  --th-selection-bg: #bae6fd;
+  --th-selection-fg: #0c1222;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/**
+ * Global surface: fine grid + top glow. Keeps every route visually related.
+ */
 body {
-  @apply min-h-screen bg-slate-50 text-ink-900 antialiased;
+  @apply min-h-screen text-ink-900 antialiased;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  background-color: var(--th-surface);
+  background-image:
+    radial-gradient(ellipse 100% 70% at 50% -25%, rgba(14, 165, 233, 0.2), transparent 52%),
+    linear-gradient(to right, var(--th-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--th-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 32px 32px, 32px 32px;
+  background-position: center top, center center, center center;
+  background-attachment: fixed;
 }
 
 ::selection {
-  @apply bg-brand-200 text-ink-900;
+  background-color: var(--th-selection-bg);
+  color: var(--th-selection-fg);
+}
+
+@layer components {
+  /**
+   * Frosted panel: cards, filter bars, and elevated sections on the grid.
+   */
+  .th-panel {
+    @apply rounded-2xl border border-white/70 bg-white/75 shadow-soft backdrop-blur-xl ring-1 ring-slate-900/[0.04];
+  }
+
+  /**
+   * Compact frosted surface for list rows / tiles.
+   */
+  .th-tile {
+    @apply rounded-2xl border border-white/60 bg-white/70 shadow-card backdrop-blur-md ring-1 ring-slate-900/[0.03] transition-[border-color,box-shadow,transform] duration-200;
+  }
 }

@@ -59,7 +59,7 @@ INSERT IGNORE INTO announcements (id, category_id, title, date_published, event_
 (1, 1, 'Mega Job Fair 2026', '2026-04-01', '2026-05-20', 'SM Megamall Megatrade Hall',
 'Over 80 employers from NCR. Bring multiple copies of resume and valid ID. Pre-registration encouraged at PESO.'),
 
-(2, 2, 'Special Recruitment — BPO Wave', '2026-04-10', '2026-05-05', 'Virtual via Zoom',
+(2, 2, 'Special Recruitment: BPO Wave', '2026-04-10', '2026-05-05', 'Virtual via Zoom',
 'Targeted hiring for customer support roles. Orientation on interview etiquette will be provided.'),
 
 (3, 3, 'PESO Livelihood Skills Day', '2026-04-15', '2026-05-12', 'Barangay Covered Court',
@@ -68,5 +68,5 @@ INSERT IGNORE INTO announcements (id, category_id, title, date_published, event_
 (4, 4, 'Advisory: Holiday Pay Rules', '2026-04-20', NULL, NULL,
 'Reminder on correct computation of holiday pay and rest day premiums per DOLE guidelines.'),
 
-(5, 1, 'Provincial Job Fair — South Luzon', '2026-05-01', '2026-06-01', 'Batangas City Sports Center',
+(5, 1, 'Provincial Job Fair, South Luzon', '2026-05-01', '2026-06-01', 'Batangas City Sports Center',
 'Open to all residents of Region IV-A. Government and private sector booths available.');

@@ -5,7 +5,9 @@ import { Navigate } from "react-router-dom";
 import { api } from "../api/client";
 import { Button } from "../components/Button";
 import { Modal } from "../components/Modal";
+import { SiteFooter } from "../components/SiteFooter";
 import { useAuth } from "../context/AuthContext";
+import { formControlClass, formLabelClass } from "../ui/formStyles";
 
 export function LandingPage() {
   const { token, loading, login, register, error, clearError } = useAuth();
@@ -67,7 +69,7 @@ export function LandingPage() {
     setFpMsg(null);
     try {
       await api.post("/forgot-password", { email: fpEmail });
-      setFpMsg("If that email is registered, a reset code has been sent. Check your inbox—or server logs in development.");
+      setFpMsg("If that email is registered, a reset code has been sent. Check your inbox, or server logs in development.");
       setForgotStep("reset");
     } finally {
       setBusy(false);
@@ -103,17 +105,13 @@ export function LandingPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(14,165,233,0.25),transparent)]" />
-      <div className="pointer-events-none absolute -right-40 top-40 h-96 w-96 rounded-full bg-brand-200/30 blur-3xl" />
-      <div className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-sky-100/40 blur-3xl" />
-
-      <header className="relative mx-auto flex max-w-6xl items-center justify-between px-4 py-6">
-        <div className="flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white font-display font-bold shadow-soft">
+    <div className="relative flex min-h-screen flex-col overflow-x-hidden">
+      <header className="relative mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6">
+        <div className="flex items-center gap-2.5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 font-display text-base font-bold text-white shadow-soft ring-1 ring-white/25">
             TH
           </div>
-          <span className="font-display text-xl font-semibold text-ink-900">TrabaHub</span>
+          <span className="font-display text-xl font-semibold tracking-tight text-ink-900">TrabaHub</span>
         </div>
         <div className="flex gap-2">
           <Button type="button" variant="secondary" onClick={() => { clearError(); setLoginOpen(true); }}>
@@ -125,14 +123,14 @@ export function LandingPage() {
         </div>
       </header>
 
-      <section className="relative mx-auto max-w-6xl px-4 pb-24 pt-8 md:pt-16">
+      <section className="relative mx-auto max-w-6xl flex-1 px-4 pb-16 pt-8 md:pb-20 md:pt-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="max-w-2xl"
         >
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-200/60 bg-white/70 px-3 py-1 text-xs font-medium text-brand-800 shadow-sm backdrop-blur">
+          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-brand-200/50 bg-white/75 px-3 py-1 text-xs font-medium text-brand-800 shadow-sm shadow-slate-900/5 backdrop-blur-md">
             <Sparkles className="h-3.5 w-3.5" aria-hidden />
             Job listings &amp; PESO announcements
           </p>
@@ -144,7 +142,7 @@ export function LandingPage() {
           </h1>
           <p className="mt-6 text-lg text-slate-600 leading-relaxed">
             Browse opportunities, read PESO advisories, and connect with employers using the contact details
-            provided—applications happen outside the platform, the way many communities already hire.
+            provided. Applications happen outside the platform, the way many communities already hire.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button type="button" className="px-6 py-3 text-base" onClick={() => setRegisterOpen(true)}>
@@ -171,7 +169,7 @@ export function LandingPage() {
             <motion.div
               key={title}
               whileHover={{ y: -4 }}
-              className="rounded-2xl border border-slate-100 bg-white/80 p-5 shadow-soft backdrop-blur"
+              className="th-tile p-5 hover:-translate-y-0.5 hover:border-brand-200/50 hover:shadow-lift"
               transition={{ delay: i * 0.05 }}
             >
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
@@ -184,27 +182,29 @@ export function LandingPage() {
         </motion.div>
       </section>
 
+      <SiteFooter showAppLinks={false} />
+
       <Modal open={loginOpen} onClose={() => setLoginOpen(false)} title="Sign in">
         <form className="space-y-4" onSubmit={onLogin}>
           {error ? <p className="text-sm text-red-600">{error}</p> : null}
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Email</label>
+            <label className={formLabelClass}>Email</label>
             <input
               required
               type="email"
               autoComplete="email"
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
+              className={formControlClass}
               value={lEmail}
               onChange={(e) => setLEmail(e.target.value)}
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Password</label>
+            <label className={formLabelClass}>Password</label>
             <input
               required
               type="password"
               autoComplete="current-password"
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
+              className={formControlClass}
               value={lPass}
               onChange={(e) => setLPass(e.target.value)}
             />
@@ -232,7 +232,7 @@ export function LandingPage() {
       <Modal open={registerOpen} onClose={() => setRegisterOpen(false)} title="Create account" wide>
         <form className="space-y-4" onSubmit={onRegister}>
           {error ? <p className="text-sm text-red-600">{error}</p> : null}
-          <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-sm text-slate-700 leading-relaxed">
+          <div className="rounded-xl border border-slate-200/80 bg-slate-50/75 p-4 text-sm leading-relaxed text-slate-700 backdrop-blur-sm">
             <p className="font-semibold text-ink-900">Data privacy notice</p>
             <p className="mt-2">
               TrabaHub collects the information you provide to operate your account and display your profile to you.
@@ -251,43 +251,32 @@ export function LandingPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Full name</label>
-              <input
-                required
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
-                value={rName}
-                onChange={(e) => setRName(e.target.value)}
-              />
+              <label className={formLabelClass}>Full name</label>
+              <input required className={formControlClass} value={rName} onChange={(e) => setRName(e.target.value)} />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Birthdate</label>
-              <input
-                required
-                type="date"
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
-                value={rBirth}
-                onChange={(e) => setRBirth(e.target.value)}
-              />
+              <label className={formLabelClass}>Birthdate</label>
+              <input required type="date" className={formControlClass} value={rBirth} onChange={(e) => setRBirth(e.target.value)} />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Email</label>
+              <label className={formLabelClass}>Email</label>
               <input
                 required
                 type="email"
                 autoComplete="email"
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
+                className={formControlClass}
                 value={rEmail}
                 onChange={(e) => setREmail(e.target.value)}
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Password</label>
+              <label className={formLabelClass}>Password</label>
               <input
                 required
                 minLength={8}
                 type="password"
                 autoComplete="new-password"
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
+                className={formControlClass}
                 value={rPass}
                 onChange={(e) => setRPass(e.target.value)}
               />
@@ -305,14 +294,8 @@ export function LandingPage() {
           <form className="space-y-4" onSubmit={onForgotEmail}>
             <p className="text-sm text-slate-600">Enter the email for your account. We will send a short reset code.</p>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Email</label>
-              <input
-                required
-                type="email"
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
-                value={fpEmail}
-                onChange={(e) => setFpEmail(e.target.value)}
-              />
+              <label className={formLabelClass}>Email</label>
+              <input required type="email" className={formControlClass} value={fpEmail} onChange={(e) => setFpEmail(e.target.value)} />
             </div>
             <Button type="submit" className="w-full" disabled={busy}>
               {busy ? "Sending…" : "Send reset code"}
@@ -322,35 +305,16 @@ export function LandingPage() {
           <form className="space-y-4" onSubmit={onForgotReset}>
             {fpMsg ? <p className="text-sm text-brand-800">{fpMsg}</p> : null}
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Reset code</label>
-              <input
-                required
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
-                value={fpCode}
-                onChange={(e) => setFpCode(e.target.value)}
-              />
+              <label className={formLabelClass}>Reset code</label>
+              <input required className={formControlClass} value={fpCode} onChange={(e) => setFpCode(e.target.value)} />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">New password</label>
-              <input
-                required
-                minLength={8}
-                type="password"
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
-                value={fpPass}
-                onChange={(e) => setFpPass(e.target.value)}
-              />
+              <label className={formLabelClass}>New password</label>
+              <input required minLength={8} type="password" className={formControlClass} value={fpPass} onChange={(e) => setFpPass(e.target.value)} />
             </div>
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">Confirm password</label>
-              <input
-                required
-                minLength={8}
-                type="password"
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none ring-brand-400/30 focus:border-brand-400 focus:ring-4"
-                value={fpConfirm}
-                onChange={(e) => setFpConfirm(e.target.value)}
-              />
+              <label className={formLabelClass}>Confirm password</label>
+              <input required minLength={8} type="password" className={formControlClass} value={fpConfirm} onChange={(e) => setFpConfirm(e.target.value)} />
             </div>
             <div className="flex gap-2">
               <Button type="button" variant="secondary" className="flex-1" onClick={() => setForgotStep("email")}>

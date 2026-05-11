@@ -4,6 +4,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api/client";
 import type { JobListResponse, LookupItem } from "../api/types";
+import { Button } from "../components/Button";
+import { LoadingSpinner } from "../components/LoadingSpinner";
+import { PageContainer } from "../components/PageContainer";
+import { formControlMutedClass, formLabelClass } from "../ui/formStyles";
 
 export function JobsPage() {
   const [params, setParams] = useSearchParams();
@@ -74,7 +78,7 @@ export function JobsPage() {
   const cards = useMemo(() => data?.items ?? [], [data]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <PageContainer className="py-10">
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="font-display text-3xl font-bold text-ink-900">Job listings</h1>
@@ -82,21 +86,21 @@ export function JobsPage() {
         </div>
       </div>
 
-      <div className="mt-8 rounded-2xl border border-slate-100 bg-white p-4 shadow-soft md:p-6">
-        <form onSubmit={onSearchSubmit} className="flex flex-col gap-3 md:flex-row md:items-end">
+      <form onSubmit={onSearchSubmit} className="th-panel mt-8 p-4 md:p-6">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end">
           <div className="flex-1">
-            <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Search</label>
+            <label className={formLabelClass}>Search</label>
             <input
-              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-4 ring-brand-400/20"
+              className={formControlMutedClass}
               placeholder="Job title or employer"
               value={localSearch}
               onChange={(e) => setLocalSearch(e.target.value)}
             />
           </div>
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Industry</label>
+            <label className={formLabelClass}>Industry</label>
             <select
-              className="mt-1 w-full md:w-52 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-4 ring-brand-400/20"
+              className={`${formControlMutedClass} md:w-52`}
               value={industryId}
               onChange={(e) => setFilter("industry", e.target.value)}
             >
@@ -109,9 +113,9 @@ export function JobsPage() {
             </select>
           </div>
           <div>
-            <label className="text-xs font-semibold uppercase tracking-wide text-slate-500">Employment</label>
+            <label className={formLabelClass}>Employment</label>
             <select
-              className="mt-1 w-full md:w-44 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand-400 focus:ring-4 ring-brand-400/20"
+              className={`${formControlMutedClass} md:w-44`}
               value={empId}
               onChange={(e) => setFilter("emp", e.target.value)}
             >
@@ -123,22 +127,19 @@ export function JobsPage() {
               ))}
             </select>
           </div>
-          <button
-            type="submit"
-            className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
-          >
+          <Button type="submit" className="md:shrink-0">
             Search
-          </button>
-        </form>
-      </div>
+          </Button>
+        </div>
+      </form>
 
       <div className="mt-8">
         {loading ? (
           <div className="flex justify-center py-20">
-            <div className="h-10 w-10 animate-spin rounded-full border-2 border-brand-200 border-t-brand-600" />
+            <LoadingSpinner />
           </div>
         ) : cards.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-slate-200 bg-white py-16 text-center text-slate-500">
+          <p className="th-panel border-dashed border-slate-300/70 bg-white/55 py-16 text-center text-slate-500">
             No jobs match your filters yet.
           </p>
         ) : (
@@ -152,7 +153,7 @@ export function JobsPage() {
               >
                 <Link
                   to={`/jobs/${job.id}`}
-                  className="group block h-full rounded-2xl border border-slate-100 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-soft"
+                  className="th-tile group block h-full p-5 hover:-translate-y-0.5 hover:border-brand-200/60 hover:shadow-lift"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -165,19 +166,23 @@ export function JobsPage() {
                         {job.employer_name}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-800">
+                    <span className="shrink-0 rounded-full bg-brand-50/90 px-2.5 py-1 text-xs font-medium text-brand-800 ring-1 ring-brand-100/60">
                       {job.employment_type}
                     </span>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-3 text-xs text-slate-600">
-                    <span className="inline-flex items-center gap-1 rounded-lg bg-slate-50 px-2 py-1">
+                    <span className="inline-flex items-center gap-1 rounded-lg bg-slate-50/90 px-2 py-1 ring-1 ring-slate-200/50">
                       <MapPin className="h-3.5 w-3.5" aria-hidden />
                       {job.location}
                     </span>
                     {job.salary_range ? (
-                      <span className="rounded-lg bg-emerald-50 px-2 py-1 font-medium text-emerald-800">{job.salary_range}</span>
+                      <span className="rounded-lg bg-emerald-50/95 px-2 py-1 font-medium text-emerald-800 ring-1 ring-emerald-100/70">
+                        {job.salary_range}
+                      </span>
                     ) : null}
-                    <span className="rounded-lg bg-slate-100 px-2 py-1">{job.vacancies} vacancy{job.vacancies === 1 ? "" : "ies"}</span>
+                    <span className="rounded-lg bg-slate-100/90 px-2 py-1 ring-1 ring-slate-200/40">
+                      {job.vacancies} vacancy{job.vacancies === 1 ? "" : "ies"}
+                    </span>
                   </div>
                 </Link>
               </motion.li>
@@ -192,7 +197,7 @@ export function JobsPage() {
             type="button"
             disabled={page <= 1}
             onClick={() => goPage(page - 1)}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-200/80 bg-white/70 px-3 py-2 text-sm font-medium shadow-sm backdrop-blur-sm transition-opacity disabled:opacity-40"
           >
             <ChevronLeft className="h-4 w-4" />
             Prev
@@ -204,13 +209,13 @@ export function JobsPage() {
             type="button"
             disabled={page >= data.total_pages}
             onClick={() => goPage(page + 1)}
-            className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium disabled:opacity-40"
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-200/80 bg-white/70 px-3 py-2 text-sm font-medium shadow-sm backdrop-blur-sm transition-opacity disabled:opacity-40"
           >
             Next
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       ) : null}
-    </div>
+    </PageContainer>
   );
 }

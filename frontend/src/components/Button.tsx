@@ -3,10 +3,10 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 const variants = {
   primary:
-    "bg-brand-600 text-white hover:bg-brand-700 shadow-sm hover:shadow-md border border-transparent",
+    "bg-brand-600 text-white shadow-sm shadow-brand-900/20 ring-1 ring-white/15 hover:bg-brand-700 hover:shadow-md",
   secondary:
-    "bg-white text-ink-800 border border-slate-200 hover:border-brand-300 hover:bg-brand-50/50",
-  ghost: "text-brand-700 hover:bg-brand-50 border border-transparent",
+    "border border-slate-200/90 bg-white/80 text-ink-800 shadow-sm backdrop-blur-sm hover:border-brand-300/90 hover:bg-brand-50/60",
+  ghost: "border border-transparent text-brand-700 hover:bg-brand-50/70",
 };
 
 export function Button({

@@ -3,14 +3,25 @@ import { CalendarDays, MapPin } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { api } from "../api/client";
 import type { Announcement, AnnouncementListResponse, LookupItem } from "../api/types";
+import { LoadingSpinner } from "../components/LoadingSpinner";
+import { PageContainer } from "../components/PageContainer";
 
 function fmt(d: string | null) {
-  if (!d) return "—";
+  if (!d) return "-";
   try {
     return new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(d));
   } catch {
     return d;
   }
+}
+
+/** Chip styles for category filter row (selected vs idle). */
+function tabClass(selected: boolean) {
+  return `shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-all duration-200 ${
+    selected
+      ? "bg-brand-600 text-white shadow-md shadow-brand-900/15 ring-1 ring-white/20"
+      : "border border-slate-200/80 bg-white/70 text-slate-700 shadow-sm backdrop-blur-sm hover:border-brand-300/80 hover:bg-white/90"
+  }`;
 }
 
 export function AnnouncementsPage() {
@@ -40,18 +51,21 @@ export function AnnouncementsPage() {
   }, [activeCategoryId]);
 
   const tabs = useMemo(
-    () => [{ key: "all", label: "All", categoryId: null as number | null }, ...categories.map((c) => ({ key: String(c.id), label: c.name, categoryId: c.id }))],
+    () => [
+      { key: "all", label: "All", categoryId: null as number | null },
+      ...categories.map((c) => ({ key: String(c.id), label: c.name, categoryId: c.id })),
+    ],
     [categories],
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <PageContainer className="py-10">
       <h1 className="font-display text-3xl font-bold text-ink-900">PESO announcements</h1>
       <p className="mt-2 max-w-2xl text-slate-600">
         Official-style notices grouped by type. Dates and locations are shown as published.
       </p>
 
-      <div className="mt-8 flex gap-2 overflow-x-auto pb-2 scrollbar-thin">
+      <div className="mt-8 flex gap-2 overflow-x-auto pb-2">
         {tabs.map((t) => {
           const selected =
             (t.categoryId === null && activeCategoryId === null) || t.categoryId === activeCategoryId;
@@ -60,11 +74,7 @@ export function AnnouncementsPage() {
               key={t.key}
               type="button"
               onClick={() => setActiveCategoryId(t.categoryId)}
-              className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${
-                selected
-                  ? "bg-brand-600 text-white shadow-md"
-                  : "bg-white text-slate-700 border border-slate-200 hover:border-brand-300"
-              }`}
+              className={tabClass(selected)}
             >
               {t.label}
             </button>
@@ -74,7 +84,7 @@ export function AnnouncementsPage() {
 
       {loading ? (
         <div className="flex justify-center py-20">
-          <div className="h-10 w-10 animate-spin rounded-full border-2 border-brand-200 border-t-brand-600" />
+          <LoadingSpinner />
         </div>
       ) : (
         <ul className="mt-4 grid gap-4 md:grid-cols-2">
@@ -85,7 +95,7 @@ export function AnnouncementsPage() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.03 }}
-              className="rounded-2xl border border-slate-100 bg-white p-5 shadow-card"
+              className="th-tile p-5"
             >
               <p className="text-xs font-bold uppercase tracking-wide text-sky-700">{a.category_name}</p>
               <h2 className="mt-2 font-display text-lg font-semibold text-ink-900">{a.title}</h2>
@@ -110,17 +120,17 @@ export function AnnouncementsPage() {
                   </div>
                 ) : null}
               </dl>
-              <p className="mt-3 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">{a.caption}</p>
+              <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">{a.caption}</p>
             </motion.li>
           ))}
         </ul>
       )}
 
       {!loading && data && data.items.length === 0 ? (
-        <p className="mt-8 rounded-2xl border border-dashed border-slate-200 bg-white py-12 text-center text-slate-500">
+        <p className="th-panel mt-8 border-dashed border-slate-300/70 bg-white/55 py-12 text-center text-slate-500">
           No announcements in this category.
         </p>
       ) : null}
-    </div>
+    </PageContainer>
   );
 }

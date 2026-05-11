@@ -1,5 +1,5 @@
 ================================================================================
-  TrabaHub — system setup on another computer
+  TrabaHub: system setup on another computer
 ================================================================================
 
 This file helps you install and run the TrabaHub MVP (React frontend + FastAPI
@@ -73,7 +73,7 @@ repo, then follow the steps in order.
            mysql+pymysql://USER:PASSWORD@HOST:PORT/trabahub_db?charset=utf8mb4
          Examples:
            mysql+pymysql://root:@127.0.0.1:3306/trabahub_db?charset=utf8mb4
-             (user root, empty password — common default WAMP)
+             (user root, empty password; common default WAMP)
            mysql+pymysql://root:yourpassword@127.0.0.1:3306/trabahub_db?charset=utf8mb4
 
        SECRET_KEY
@@ -95,7 +95,7 @@ repo, then follow the steps in order.
 
      Default dev port is 8010 so it does not clash with another app on 8000.
      If you prefer another port, start uvicorn with that port and edit
-     frontend/vite.config.ts — every "proxy" target must use the same port.
+     frontend/vite.config.ts: every "proxy" target must use the same port.
 
   e) Quick checks (browser or curl):
 
@@ -142,10 +142,10 @@ repo, then follow the steps in order.
 5) Everyday use (two terminals)
 --------------------------------------------------------------------------------
 
-  Terminal A — backend (from TrabaHub\backend, venv on):
+  Terminal A, backend (from TrabaHub\backend, venv on):
     uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
 
-  Terminal B — frontend (from TrabaHub\frontend):
+  Terminal B, frontend (from TrabaHub\frontend):
     npm run dev
 
   Then browse: http://localhost:5173/
@@ -179,10 +179,10 @@ repo, then follow the steps in order.
 7) Project layout (reference)
 --------------------------------------------------------------------------------
 
-  database/schema.sql   — MySQL schema
-  database/seed.sql     — sample industries, jobs, announcements
-  backend/              — FastAPI app, .env, requirements.txt
-  frontend/             — React app, package.json, vite.config.ts
+  database/schema.sql   : MySQL schema
+  database/seed.sql     : sample industries, jobs, announcements
+  backend/              : FastAPI app, .env, requirements.txt
+  frontend/             : React app, package.json, vite.config.ts
 
 
 End of instructions.

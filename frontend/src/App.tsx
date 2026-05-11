@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppLayout } from "./components/AppLayout";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { SiteBackground } from "./components/SiteBackground";
 import { AuthProvider } from "./context/AuthContext";
 import { AnnouncementsPage } from "./pages/AnnouncementsPage";
 import { HomePage } from "./pages/HomePage";
@@ -12,6 +13,7 @@ import { ProfilePage } from "./pages/ProfilePage";
 export default function App() {
   return (
     <AuthProvider>
+      <SiteBackground />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />

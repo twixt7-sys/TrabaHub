@@ -2,30 +2,38 @@ import { LogOut, Megaphone, Search, UserRound } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { SiteFooter } from "./SiteFooter";
 
+/** Pill nav item: glass when inactive, solid frosted chip when active. */
 const navCls = ({ isActive }: { isActive: boolean }) =>
-  `rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-    isActive ? "bg-white text-brand-800 shadow-sm border border-slate-100" : "text-slate-600 hover:text-ink-900"
+  `rounded-xl px-3 py-2 text-sm font-medium transition-all duration-200 ${
+    isActive
+      ? "bg-white/95 text-brand-800 shadow-sm ring-1 ring-slate-900/[0.06]"
+      : "text-slate-600 hover:bg-white/55 hover:text-ink-900"
   }`;
 
 export function AppLayout() {
   const { profile, logout } = useAuth();
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
-          <Link to="/home" className="flex items-center gap-2 group">
+    <div className="relative flex min-h-screen flex-col">
+      <header className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/65 shadow-sm shadow-slate-900/[0.03] backdrop-blur-xl">
+        {/*
+          Three-column grid so the nav stays visually centered (flex + justify-between
+          pulls the nav toward the right-hand block and reads off).
+        */}
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-4 py-3">
+          <Link to="/home" className="group flex min-w-0 items-center gap-2.5 justify-self-start">
             <motion.div
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white font-display font-bold text-sm shadow-soft"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 font-display text-sm font-bold text-white shadow-soft ring-1 ring-white/25"
               whileHover={{ rotate: -4 }}
             >
               TH
             </motion.div>
-            <span className="font-display text-lg font-semibold text-ink-900 tracking-tight group-hover:text-brand-800 transition-colors">
+            <span className="font-display text-lg font-semibold tracking-tight text-ink-900 transition-colors group-hover:text-brand-800">
               TrabaHub
             </span>
           </Link>
-          <nav className="hidden sm:flex items-center gap-1 rounded-xl bg-slate-100/80 p-1">
+          <nav className="hidden items-center justify-self-center gap-1 rounded-2xl border border-white/60 bg-white/45 p-1 shadow-inner shadow-slate-900/[0.04] backdrop-blur-md sm:flex">
             <NavLink to="/home" className={navCls}>
               Home
             </NavLink>
@@ -48,21 +56,21 @@ export function AppLayout() {
               </span>
             </NavLink>
           </nav>
-          <div className="flex items-center gap-2">
-            <span className="hidden md:inline text-sm text-slate-500 max-w-[10rem] truncate">
+          <div className="flex items-center justify-end gap-2 justify-self-end">
+            <span className="hidden max-w-[12rem] truncate text-right text-sm text-slate-500 md:inline">
               {profile?.full_name}
             </span>
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:border-red-200 hover:text-red-700 hover:bg-red-50/50 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/70 px-3 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur-sm transition-colors hover:border-red-200/90 hover:bg-red-50/60 hover:text-red-700"
             >
               <LogOut className="h-4 w-4" aria-hidden />
               <span className="hidden sm:inline">Sign out</span>
             </button>
           </div>
         </div>
-        <div className="sm:hidden flex gap-1 overflow-x-auto px-4 pb-3 border-t border-slate-100 bg-slate-50/80">
+        <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto border-t border-slate-200/50 bg-white/40 px-4 pb-3 pt-2 backdrop-blur-md sm:hidden">
           <NavLink to="/home" className={navCls}>
             Home
           </NavLink>
@@ -77,12 +85,10 @@ export function AppLayout() {
           </NavLink>
         </div>
       </header>
-      <main className="flex-1">
+      <main className="relative flex-1">
         <Outlet />
       </main>
-      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-500">
-        TrabaHub — information bridge for job seekers and PESO programs. Apply directly with employers.
-      </footer>
+      <SiteFooter showAppLinks />
     </div>
   );
 }

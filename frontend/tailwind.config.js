@@ -30,6 +30,7 @@ export default {
       boxShadow: {
         soft: "0 4px 24px -4px rgba(15, 23, 42, 0.08), 0 8px 32px -8px rgba(15, 23, 42, 0.06)",
         card: "0 2px 16px -2px rgba(15, 23, 42, 0.06), 0 4px 24px -4px rgba(2, 132, 199, 0.08)",
+        lift: "0 12px 40px -12px rgba(15, 23, 42, 0.12), 0 4px 16px -4px rgba(14, 165, 233, 0.1)",
       },
     },
   },
