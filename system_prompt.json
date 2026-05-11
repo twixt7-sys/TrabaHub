@@ -1,0 +1,648 @@
+{
+  "project_name": "TrabaHub MVP",
+  "project_type": "Full Stack Web Application",
+  "goal": "Develop a modern minimum viable product (MVP) job portal prototype called TrabaHub focused on displaying job listings and PESO announcements. The platform does not process applications directly. Instead, it acts as an information bridge between applicants and employers by presenting employer contact and application details.",
+  "core_objectives": [
+    "Allow applicants to create accounts and log in securely",
+    "Allow users to browse and search job listings",
+    "Allow users to filter jobs by industry and employment type",
+    "Allow users to view complete job details and employer contact/application instructions",
+    "Allow users to browse PESO announcements",
+    "Allow users to edit and save personal profile information",
+    "Create a modern, clean, minimalist, responsive, and aesthetically pleasing UI",
+    "Ensure compatibility between React frontend, FastAPI middleware, and MySQL database"
+  ],
+  "tech_stack": {
+    "frontend": {
+      "framework": "ReactJS",
+      "styling": [
+        "TailwindCSS",
+        "Framer Motion"
+      ],
+      "routing": "React Router DOM",
+      "http_client": "Axios",
+      "state_management": "Context API",
+      "design_requirements": [
+        "Modern UI",
+        "Minimalist layout",
+        "Responsive mobile-first design",
+        "Soft shadows",
+        "Rounded cards",
+        "Smooth transitions and hover effects",
+        "Readable typography",
+        "Professional government-community platform feel",
+        "Accessible color contrast",
+        "Simple and intuitive navigation"
+      ]
+    },
+    "backend": {
+      "framework": "FastAPI",
+      "language": "Python",
+      "features": [
+        "RESTful API",
+        "JWT Authentication",
+        "Password hashing using bcrypt",
+        "Email-based password reset flow",
+        "Pydantic validation",
+        "CORS support",
+        "Structured API routes",
+        "Environment variables for secrets",
+        "Modular architecture"
+      ]
+    },
+    "database": {
+      "system": "MySQL",
+      "management_tool": "phpMyAdmin via WAMP",
+      "requirements": [
+        "Relational database design",
+        "Foreign key constraints",
+        "Normalized tables",
+        "UTF8MB4 support",
+        "Timestamp tracking",
+        "Compatible with FastAPI SQLAlchemy ORM"
+      ]
+    }
+  },
+  "system_scope": {
+    "type": "Minimum Viable Product",
+    "included_features": [
+      "Authentication",
+      "Job browsing",
+      "Job searching",
+      "Job filtering",
+      "Job details viewing",
+      "Announcements browsing",
+      "Profile management"
+    ],
+    "excluded_features": [
+      "Direct job applications within the platform",
+      "Resume uploads",
+      "Employer-side dashboard",
+      "Messaging system",
+      "Payment systems",
+      "Advanced analytics"
+    ]
+  },
+  "user_roles": [
+    {
+      "role": "Applicant",
+      "description": "Primary user who browses jobs and announcements."
+    }
+  ],
+  "customer_journey": [
+    "User opens TrabaHub landing page",
+    "User creates an account or logs in",
+    "User enters the home page",
+    "User browses jobs or announcements",
+    "User searches or filters job listings",
+    "User opens a specific job listing",
+    "User reads employer contact and application instructions",
+    "User contacts employer externally",
+    "Journey ends"
+  ],
+  "frontend_pages": [
+    {
+      "page_name": "Start Page",
+      "description": "Landing page containing branding and authentication actions.",
+      "components": [
+        "TrabaHub logo",
+        "Hero section",
+        "Login button",
+        "Create Account button"
+      ],
+      "features": {
+        "login_modal": {
+          "fields": [
+            "Email",
+            "Password"
+          ],
+          "actions": [
+            "Log In",
+            "Forgot Password"
+          ]
+        },
+        "forgot_password_flow": {
+          "steps": [
+            "Input registered email",
+            "Receive reset code",
+            "Verify code",
+            "Enter new password",
+            "Confirm password"
+          ]
+        },
+        "register_modal": {
+          "requirements": [
+            "Display Data Privacy Notice",
+            "Require checkbox agreement before continuing"
+          ],
+          "fields": [
+            "Full Name",
+            "Birthdate",
+            "Email",
+            "Password"
+          ]
+        }
+      }
+    },
+    {
+      "page_name": "Home Page",
+      "description": "Main navigation page after successful login.",
+      "components": [
+        "Browse Jobs button",
+        "Announcements button",
+        "User greeting section"
+      ]
+    },
+    {
+      "page_name": "Job Listings Page",
+      "description": "Displays searchable and filterable job listings.",
+      "features": {
+        "search": {
+          "searchable_fields": [
+            "Job Title",
+            "Employer Name"
+          ]
+        },
+        "filters": [
+          "Industry",
+          "Employment Type"
+        ],
+        "listing_preview_fields": [
+          "Job Title",
+          "Employer",
+          "Salary Range",
+          "Number of Vacancies",
+          "Location",
+          "Employment Type",
+          "Industry"
+        ],
+        "listing_behavior": "Expandable cards or detail navigation",
+        "design_notes": [
+          "Card-based layout",
+          "Smooth hover animations",
+          "Clean spacing",
+          "Modern filter UI",
+          "Infinite scroll or paginated design"
+        ]
+      }
+    },
+    {
+      "page_name": "Job Details Page",
+      "description": "Displays full information about a selected job listing.",
+      "fields": [
+        "Job Title",
+        "Employer",
+        "Salary Range",
+        "Vacancies",
+        "Location",
+        "Employment Type",
+        "Industry",
+        "Job Description",
+        "Qualifications and Requirements",
+        "How to Apply",
+        "Employer Contact Information"
+      ],
+      "special_note": "Display a message encouraging applicants to contact employers directly."
+    },
+    {
+      "page_name": "Announcements Page",
+      "description": "Displays PESO announcements grouped by categories.",
+      "subsections": [
+        "All",
+        "Job Fairs",
+        "Special Recruitment Activity",
+        "PESO Initiatives",
+        "Labor Advisories"
+      ],
+      "listing_fields": [
+        "Title",
+        "Date Published",
+        "Date of Activity/Event",
+        "Location",
+        "Caption"
+      ]
+    },
+    {
+      "page_name": "Profile Page",
+      "description": "Allows users to edit and save personal information.",
+      "editable_fields": [
+        "Full Name",
+        "Date of Birth",
+        "Gender",
+        "Email Address",
+        "Phone Number",
+        "Home Address"
+      ],
+      "actions": [
+        "Save Changes"
+      ]
+    }
+  ],
+  "database_design": {
+    "database_name": "trabahub_db",
+    "tables": [
+      {
+        "table_name": "users",
+        "purpose": "Stores applicant account information.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "INT",
+            "attributes": "PRIMARY KEY AUTO_INCREMENT"
+          },
+          {
+            "name": "full_name",
+            "type": "VARCHAR(255)",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "birthdate",
+            "type": "DATE",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "gender",
+            "type": "VARCHAR(50)",
+            "attributes": "NULL"
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(255)",
+            "attributes": "UNIQUE NOT NULL"
+          },
+          {
+            "name": "password_hash",
+            "type": "VARCHAR(255)",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "phone_number",
+            "type": "VARCHAR(50)",
+            "attributes": "NULL"
+          },
+          {
+            "name": "home_address",
+            "type": "TEXT",
+            "attributes": "NULL"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "attributes": "DEFAULT CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "attributes": "DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+          }
+        ]
+      },
+      {
+        "table_name": "industries",
+        "purpose": "Stores available job industries.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "INT",
+            "attributes": "PRIMARY KEY AUTO_INCREMENT"
+          },
+          {
+            "name": "industry_name",
+            "type": "VARCHAR(255)",
+            "attributes": "UNIQUE NOT NULL"
+          }
+        ]
+      },
+      {
+        "table_name": "employment_types",
+        "purpose": "Stores employment type options.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "INT",
+            "attributes": "PRIMARY KEY AUTO_INCREMENT"
+          },
+          {
+            "name": "employment_type",
+            "type": "VARCHAR(100)",
+            "attributes": "UNIQUE NOT NULL"
+          }
+        ]
+      },
+      {
+        "table_name": "jobs",
+        "purpose": "Stores job listings.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "INT",
+            "attributes": "PRIMARY KEY AUTO_INCREMENT"
+          },
+          {
+            "name": "job_title",
+            "type": "VARCHAR(255)",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "employer_name",
+            "type": "VARCHAR(255)",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "salary_range",
+            "type": "VARCHAR(100)",
+            "attributes": "NULL"
+          },
+          {
+            "name": "vacancies",
+            "type": "INT",
+            "attributes": "DEFAULT 1"
+          },
+          {
+            "name": "location",
+            "type": "VARCHAR(255)",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "industry_id",
+            "type": "INT",
+            "attributes": "FOREIGN KEY REFERENCES industries(id)"
+          },
+          {
+            "name": "employment_type_id",
+            "type": "INT",
+            "attributes": "FOREIGN KEY REFERENCES employment_types(id)"
+          },
+          {
+            "name": "job_description",
+            "type": "TEXT",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "qualifications",
+            "type": "TEXT",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "requirements",
+            "type": "TEXT",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "application_instructions",
+            "type": "TEXT",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "contact_email",
+            "type": "VARCHAR(255)",
+            "attributes": "NULL"
+          },
+          {
+            "name": "contact_phone",
+            "type": "VARCHAR(100)",
+            "attributes": "NULL"
+          },
+          {
+            "name": "contact_location",
+            "type": "TEXT",
+            "attributes": "NULL"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "attributes": "DEFAULT CURRENT_TIMESTAMP"
+          }
+        ]
+      },
+      {
+        "table_name": "announcement_categories",
+        "purpose": "Stores announcement categories.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "INT",
+            "attributes": "PRIMARY KEY AUTO_INCREMENT"
+          },
+          {
+            "name": "category_name",
+            "type": "VARCHAR(255)",
+            "attributes": "UNIQUE NOT NULL"
+          }
+        ]
+      },
+      {
+        "table_name": "announcements",
+        "purpose": "Stores PESO announcements.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "INT",
+            "attributes": "PRIMARY KEY AUTO_INCREMENT"
+          },
+          {
+            "name": "category_id",
+            "type": "INT",
+            "attributes": "FOREIGN KEY REFERENCES announcement_categories(id)"
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR(255)",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "date_published",
+            "type": "DATE",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "event_date",
+            "type": "DATE",
+            "attributes": "NULL"
+          },
+          {
+            "name": "location",
+            "type": "VARCHAR(255)",
+            "attributes": "NULL"
+          },
+          {
+            "name": "caption",
+            "type": "TEXT",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "attributes": "DEFAULT CURRENT_TIMESTAMP"
+          }
+        ]
+      },
+      {
+        "table_name": "password_reset_tokens",
+        "purpose": "Stores temporary password reset codes.",
+        "fields": [
+          {
+            "name": "id",
+            "type": "INT",
+            "attributes": "PRIMARY KEY AUTO_INCREMENT"
+          },
+          {
+            "name": "user_id",
+            "type": "INT",
+            "attributes": "FOREIGN KEY REFERENCES users(id)"
+          },
+          {
+            "name": "reset_code",
+            "type": "VARCHAR(20)",
+            "attributes": "NOT NULL"
+          },
+          {
+            "name": "expires_at",
+            "type": "DATETIME",
+            "attributes": "NOT NULL"
+          }
+        ]
+      }
+    ]
+  },
+  "backend_architecture": {
+    "architecture_style": "Layered Modular Architecture",
+    "recommended_structure": {
+      "app": {
+        "routes": [
+          "auth_routes.py",
+          "job_routes.py",
+          "announcement_routes.py",
+          "profile_routes.py"
+        ],
+        "models": [
+          "user_model.py",
+          "job_model.py",
+          "announcement_model.py"
+        ],
+        "schemas": [
+          "user_schema.py",
+          "job_schema.py",
+          "announcement_schema.py"
+        ],
+        "services": [
+          "auth_service.py",
+          "job_service.py",
+          "announcement_service.py"
+        ],
+        "database": [
+          "database.py"
+        ],
+        "utils": [
+          "security.py",
+          "email_service.py"
+        ]
+      }
+    }
+  },
+  "api_requirements": {
+    "authentication": [
+      "POST /register",
+      "POST /login",
+      "POST /forgot-password",
+      "POST /reset-password"
+    ],
+    "jobs": [
+      "GET /jobs",
+      "GET /jobs/{id}"
+    ],
+    "announcements": [
+      "GET /announcements",
+      "GET /announcements/{id}"
+    ],
+    "profile": [
+      "GET /profile",
+      "PUT /profile"
+    ]
+  },
+  "search_and_filter_logic": {
+    "job_search": {
+      "search_by": [
+        "job_title",
+        "employer_name"
+      ]
+    },
+    "job_filters": [
+      "industry",
+      "employment_type"
+    ]
+  },
+  "authentication_requirements": {
+    "password_security": "bcrypt hashing",
+    "authentication_type": "JWT token authentication",
+    "session_management": "Token-based",
+    "password_reset": "Email verification code flow"
+  },
+  "ui_ux_requirements": {
+    "theme": "Modern and clean government-community portal",
+    "visual_style": [
+      "Rounded cards",
+      "Minimal clutter",
+      "Professional typography",
+      "Responsive layouts",
+      "Gradient highlights",
+      "Subtle animations",
+      "Soft shadows",
+      "Consistent spacing",
+      "Elegant navigation"
+    ],
+    "user_experience_goals": [
+      "Simple onboarding",
+      "Easy job browsing",
+      "Fast loading experience",
+      "Minimal clicks to reach job details",
+      "Accessible interface"
+    ]
+  },
+  "development_requirements": {
+    "frontend_backend_connection": "React frontend must communicate with FastAPI using REST APIs via Axios",
+    "database_connection": "FastAPI must connect to MySQL using SQLAlchemy ORM and PyMySQL driver",
+    "environment_setup": [
+      "Use WAMP for MySQL and phpMyAdmin",
+      "Use virtual environment for FastAPI backend",
+      "Enable CORS for frontend communication",
+      "Store secrets in .env files"
+    ]
+  },
+  "recommended_dependencies": {
+    "frontend": [
+      "react-router-dom",
+      "axios",
+      "tailwindcss",
+      "framer-motion",
+      "lucide-react"
+    ],
+    "backend": [
+      "fastapi",
+      "uvicorn",
+      "sqlalchemy",
+      "pymysql",
+      "python-dotenv",
+      "passlib[bcrypt]",
+      "python-jose",
+      "pydantic",
+      "email-validator"
+    ]
+  },
+  "deliverables": [
+    "Fully functional MVP prototype",
+    "MySQL database schema",
+    "FastAPI backend API",
+    "React frontend UI",
+    "Authentication system",
+    "Search and filtering system",
+    "Responsive modern design"
+  ],
+  "important_constraints": [
+    "Do not implement direct job applications within the platform",
+    "Keep the system lightweight and focused on MVP goals",
+    "Prioritize simplicity, usability, and clean architecture",
+    "Maintain compatibility between React, FastAPI, and MySQL",
+    "Avoid unnecessary enterprise-level complexity"
+  ]
+}
