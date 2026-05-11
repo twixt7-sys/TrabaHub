@@ -1,0 +1,188 @@
+================================================================================
+  TrabaHub — system setup on another computer
+================================================================================
+
+This file helps you install and run the TrabaHub MVP (React frontend + FastAPI
+backend + MySQL) on a new machine. Copy the whole TrabaHub folder, or clone the
+repo, then follow the steps in order.
+
+
+--------------------------------------------------------------------------------
+1) Software you need
+--------------------------------------------------------------------------------
+
+  - MySQL 8 (e.g. WAMP / XAMPP / standalone MySQL on Windows; or MySQL/MariaDB
+    on Linux/macOS). phpMyAdmin is optional but convenient.
+
+  - Python 3.11 or newer (3.12 is fine).
+
+  - Node.js 20 or newer (includes npm).
+
+  - A terminal: PowerShell on Windows; Terminal on macOS/Linux.
+
+
+--------------------------------------------------------------------------------
+2) Database (do this first)
+--------------------------------------------------------------------------------
+
+  a) Start MySQL.
+
+  b) Create the database and tables by running the SQL scripts IN THIS ORDER:
+
+       database/schema.sql
+       database/seed.sql
+
+     How: open phpMyAdmin (or mysql client), select/import schema.sql, then run
+     seed.sql. Both should run against the server; schema.sql creates
+     trabahub_db and all tables.
+
+  c) Note your MySQL username, password, host, and port (default port 3306).
+
+
+--------------------------------------------------------------------------------
+3) Backend (FastAPI)
+--------------------------------------------------------------------------------
+
+  a) Open a terminal and go to the backend folder:
+
+       cd path\to\TrabaHub\backend
+
+  b) Create a virtual environment and install dependencies:
+
+     Windows (PowerShell):
+       python -m venv .venv
+       .\.venv\Scripts\Activate.ps1
+       pip install -r requirements.txt
+
+     macOS / Linux:
+       python3 -m venv .venv
+       source .venv/bin/activate
+       pip install -r requirements.txt
+
+     If pip fails with network/DNS errors, fix internet/VPN/DNS and run
+     "pip install -r requirements.txt" again.
+
+  c) Environment file:
+
+       Copy .env.example to .env (same folder as requirements.txt).
+
+       Edit .env and set at least:
+
+       DATABASE_URL
+         Format:
+           mysql+pymysql://USER:PASSWORD@HOST:PORT/trabahub_db?charset=utf8mb4
+         Examples:
+           mysql+pymysql://root:@127.0.0.1:3306/trabahub_db?charset=utf8mb4
+             (user root, empty password — common default WAMP)
+           mysql+pymysql://root:yourpassword@127.0.0.1:3306/trabahub_db?charset=utf8mb4
+
+       SECRET_KEY
+         Use a long random string for production; any non-empty value is OK for local dev.
+
+       FRONTEND_ORIGIN
+         Default for local UI: http://localhost:5173
+         If the React app runs on another port or host, match it here (CORS).
+
+       SMTP_* (optional)
+         If left empty, "forgot password" still works: the reset code is printed
+         in the API terminal log instead of being emailed.
+
+  d) Start the API server:
+
+       From the "backend" folder, with the venv activated:
+
+       uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
+
+     Default dev port is 8010 so it does not clash with another app on 8000.
+     If you prefer another port, start uvicorn with that port and edit
+     frontend/vite.config.ts — every "proxy" target must use the same port.
+
+  e) Quick checks (browser or curl):
+
+       http://127.0.0.1:8010/health          → should return JSON with status ok
+       http://127.0.0.1:8010/docs            → interactive API docs
+
+
+--------------------------------------------------------------------------------
+4) Frontend (React + Vite)
+--------------------------------------------------------------------------------
+
+  a) Open a second terminal:
+
+       cd path\to\TrabaHub\frontend
+
+  b) Install packages:
+
+       npm install
+
+  c) Start the dev server:
+
+       npm run dev
+
+     Open the URL shown (usually http://localhost:5173/).
+
+  d) How the UI talks to the API:
+
+     In development, Vite proxies API paths to http://127.0.0.1:8010 (see
+     vite.config.ts). You must have the backend running on that port before
+     using login, jobs, profile, etc.
+
+     If you change the API port, update vite.config.ts proxy entries and restart
+     "npm run dev".
+
+  e) Production-style build (optional):
+
+       npm run build
+
+     Serve the "frontend/dist" folder with any static host. Set VITE_API_URL in
+     a .env file to your public API base URL (see frontend/.env.example).
+
+
+--------------------------------------------------------------------------------
+5) Everyday use (two terminals)
+--------------------------------------------------------------------------------
+
+  Terminal A — backend (from TrabaHub\backend, venv on):
+    uvicorn app.main:app --reload --host 127.0.0.1 --port 8010
+
+  Terminal B — frontend (from TrabaHub\frontend):
+    npm run dev
+
+  Then browse: http://localhost:5173/
+
+
+--------------------------------------------------------------------------------
+6) Troubleshooting
+--------------------------------------------------------------------------------
+
+  Jobs or login return 500 / Internal Server Error
+    - MySQL not running, wrong DATABASE_URL, or schema/seed not applied.
+    - Read the error in the uvicorn terminal (e.g. "Access denied", "Unknown
+      database").
+
+  Port already in use (8010 or 5173)
+    - Pick a free port for uvicorn and update frontend/vite.config.ts proxy to
+      match, or stop the other program using that port.
+
+  Frontend cannot reach API / CORS
+    - FRONTEND_ORIGIN in backend/.env must match the exact origin you use in the
+      browser (e.g. http://localhost:5173).
+
+  Password reset email never arrives
+    - With empty SMTP in .env, the code is only logged in the backend terminal.
+
+  pip or npm install fails
+    - Retry on a stable network; corporate proxies may need extra configuration.
+
+
+--------------------------------------------------------------------------------
+7) Project layout (reference)
+--------------------------------------------------------------------------------
+
+  database/schema.sql   — MySQL schema
+  database/seed.sql     — sample industries, jobs, announcements
+  backend/              — FastAPI app, .env, requirements.txt
+  frontend/             — React app, package.json, vite.config.ts
+
+
+End of instructions.
